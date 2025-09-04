@@ -7,7 +7,13 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(cors({
+  origin: [
+    "http://localhost:5173",         // cho dev local
+    "https://da-stock-fe.vercel.app" // cho FE trên Vercel
+  ],
+  methods: ["GET", "POST"]
+}));
 
 // Route mặc định
 app.get("/", (req, res) => res.send("Hello ExpressJS!"));
